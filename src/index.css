@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-bg-deep: #070707;
+  --color-bg-card: #0f0f0f;
+  --color-bg-panel: #1a1a1a;
+  
+  --color-accent-gold: #e6c27a;
+  --color-accent-gold-dark: #cfa85c;
+  
+  --color-text-muted: #a1a1aa;
+  --color-text-bright: #e5e5e5;
+
+  --color-red: #e05c5c;
+  --color-green: #3ecf6e;
+  --color-blue: #4a9eff;
+  --color-gold: #e6c27a;
+  --color-gold-dark: #b8902a;
+  --color-muted-2: #8a8580;
+  --color-muted-3: #5c5956;
+
+  --radius-card: 16px;
+  --radius-glass: 20px;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-deep text-text-bright antialiased relative;
+    font-family: var(--font-sans);
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-bg-panel/40 backdrop-blur-xl border border-white/5 rounded-[var(--radius-glass)];
+  }
+
+  .glow-border {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(135deg, rgba(230, 194, 122, 0.3) 0%, rgba(207, 168, 92, 0.1) 100%);
+      z-index: -1;
+      border-radius: inherit;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
